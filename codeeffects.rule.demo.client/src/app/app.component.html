@@ -1,0 +1,13 @@
+<div>
+  <h1 id="tableLabel">Demo</h1>
+  <p>This page demonstrates use of CodeEffects Editor.</p>
+
+  <app-editor [evaluationResult]="evaluationResult">
+  </app-editor>
+
+  <hr class="divider" />
+
+  <app-test-form [patient]="evaluationResult.patient" [isEvaluating]="isEvaluating"
+                 (submitForm)="evaluate($event)">
+  </app-test-form>
+</div>

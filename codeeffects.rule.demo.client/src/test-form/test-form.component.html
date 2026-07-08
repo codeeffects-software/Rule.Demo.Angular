@@ -1,0 +1,227 @@
+<form (ngSubmit)="handleSubmit()">
+  <div id="divEngineContainer" class="main content">
+    <div class="rule-form">
+      <h2 style="font-size:24px">Test Data Form</h2>
+
+      <div class="rule-fields">
+        <div class="rule_row" style="align-items:flex-start">
+
+          <!-- LEFT COLUMN -->
+          <div class="rule-content">
+
+            <div>
+              <div class="left" style="width:49%;margin-right:2%">
+                <input type="text"
+                       maxlength="200"
+                       placeholder="Patient's First Name"
+                       [(ngModel)]="patient.firstName"
+                       name="firstName">
+              </div>
+
+              <div class="left" style="width:49%">
+                <input type="text"
+                       maxlength="200"
+                       placeholder="Patient's Last Name"
+                       [(ngModel)]="patient.lastName"
+                       name="lastName">
+              </div>
+              <div class="clear"></div>
+            </div>
+
+            <div>
+              <div class="left" style="width:49%;margin-right:2%">
+                <div class="date-input-wrapper">
+                  <input type="date"
+                         [(ngModel)]="patient.dOB"
+                         name="dob"
+                         (focus)="showPlaceholder = false"
+                         (blur)="showPlaceholder = !patient.dOB">
+                  <span class="placeholder" *ngIf="!patient.dOB && showPlaceholder">Date of Birth</span>
+                </div>
+
+              </div>
+
+              <div class="left" style="width:49%">
+                <select [(ngModel)]="patient.gender" name="gender">
+                  <option [ngValue]="'Unknown'">Gender ...</option>
+                  <option [ngValue]="'Male'">Male</option>
+                  <option [ngValue]="'Female'">Female</option>
+                </select>
+              </div>
+              <div class="clear"></div>
+            </div>
+
+            <div>
+              <div class="left" style="width:49%;margin-right:2%">
+                <input type="tel"
+                       placeholder="Phone"
+                       [(ngModel)]="patient.phone"
+                       name="phone">
+              </div>
+
+              <div class="left" style="width:49%">
+                <input type="email"
+                       placeholder="Email"
+                       [(ngModel)]="patient.email"
+                       name="email">
+              </div>
+              <div class="clear"></div>
+            </div>
+
+            <div>
+              <div class="left" style="width:32%;margin-right:2%">
+                <input type="number"
+                       placeholder="Pulse"
+                       [(ngModel)]="patient.pulse"
+                       name="pulse">
+              </div>
+
+              <div class="left" style="width:32%;margin-right:2%">
+                <input type="number"
+                       placeholder="Temperature"
+                       [(ngModel)]="patient.temperature"
+                       name="temperature">
+              </div>
+
+              <div class="left" style="width:32%">
+                <input type="number"
+                       placeholder="Weight"
+                       [(ngModel)]="patient.weight"
+                       name="weight">
+              </div>
+              <div class="clear"></div>
+            </div>
+
+            <div style="padding-left:20px">
+              <div>
+                <input type="checkbox"
+                       [(ngModel)]="patient.highPressure"
+                       name="highPressure">
+                <label>High Blood Pressure?</label>
+              </div>
+
+              <div style="margin-top:4px">
+                <input type="checkbox"
+                       [(ngModel)]="patient.smoker"
+                       name="smoker">
+                <label>Smoking History?</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN -->
+          <div class="rule-content">
+
+            <div>
+              <div class="left" style="width:66%;margin-right:2%">
+                <input type="text"
+                       placeholder="Home Street"
+                       [(ngModel)]="patient.home.street"
+                       name="street1">
+              </div>
+
+              <div class="left" style="width:32%">
+                <input type="text"
+                       placeholder="Apt #"
+                       [(ngModel)]="patient.home.street2"
+                       name="street2">
+              </div>
+              <div class="clear"></div>
+            </div>
+
+            <div>
+              <div class="left" style="width:32%;margin-right:2%">
+                <input type="text"
+                       placeholder="City"
+                       [(ngModel)]="patient.home.city"
+                       name="city">
+              </div>
+
+              <div class="left" style="width:32%;margin-right:2%">
+                <select [(ngModel)]="patient.home.state" name="state">
+                  <option [ngValue]="'Unknown'">State ...</option>
+                  <option>Alabama</option>
+                  <option>Arizona</option>
+                  <option>California</option>
+                  <option>Florida</option>
+                  <option>Georgia</option>
+                  <option>New Jersey</option>
+                  <option>New York</option>
+                  <option>North Carolina</option>
+                  <option>South Carolina</option>
+                </select>
+              </div>
+
+              <div class="left" style="width:32%">
+                <input type="text"
+                       placeholder="ZIP Code"
+                       [(ngModel)]="patient.home.zip"
+                       name="zip">
+              </div>
+              <div class="clear"></div>
+            </div>
+
+            <!-- VISITS -->
+            <div class="visits">
+              <h3>Doctor Visits</h3>
+
+              <div style="display:flex;gap:14px">
+                <input type="date"
+                       [(ngModel)]="visitDate"
+                       name="visitDate"
+                       style="width:44%">
+
+                <select [(ngModel)]="visitDoctorId"
+                        name="visitDoctor">
+                  <option *ngFor="let p of physitians"
+                          [ngValue]="p.id">
+                    {{ p.name }}
+                  </option>
+                </select>
+
+                <input type="button"
+                       class="blue"
+                       style="width:24%"
+                       value="Add"
+                       (click)="addVisit()">
+              </div>
+
+              <hr>
+
+              <div *ngFor="let visit of patient.visits; let i = index"
+                   class="visit">
+                <div class="left" style="width:36%">
+                  {{ visit.date | date:'yyyy-MM-dd':'UTC' }}
+                </div>
+                <div class="left" style="width:56%">
+                  {{ getPhysicianName(visit.physicianID) }}
+                </div>
+                <div class="right" style="text-align:right">
+                  <i class="fa-solid fa-trash"
+                     style="cursor:pointer"
+                     (click)="removeVisit(i)"></i>
+                </div>
+                <div class="clear"></div>
+              </div>
+            </div>
+
+            <!-- SUBMIT -->
+            <div style="width:100%;margin-top:30px;text-align:right">
+              <button type="submit"
+                      class="green eval"
+                      [disabled]="isEvaluating">
+                {{ isEvaluating ? 'Evaluating' : 'Evaluate' }}
+                <span *ngIf="isEvaluating" class="rotating">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em">
+                    <path d="M19 4v2.339A9 9 0 0 0 3 12h2a6.987 6.987 0 0 1 12.725-4H15v2h6V4zM12 19a6.957 6.957 0 0 1-5.726-3H9v-2H3v6h2v-2.339A9 9 0 0 0 21 12h-2a7.009 7.009 0 0 1-7 7z" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

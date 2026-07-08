@@ -1,0 +1,15 @@
+<div id="divRuleEditor"></div>
+
+<div *ngIf="localResult && (localResult.isRuleEmpty || localResult.errorMessage)"
+     class="error">
+  <div *ngIf="localResult.isRuleEmpty">
+    The rule is empty. Please define a rule before evaluating.
+  </div>
+  <div *ngIf="localResult.errorMessage">
+    Error: {{ localResult.errorMessage }}
+  </div>
+</div>
+
+<div *ngIf="evaluationResult?.output" class="output">
+  Output: {{ evaluationResult?.output }}
+</div>
